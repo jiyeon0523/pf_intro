@@ -37,6 +37,14 @@ const works = [
     ppt: "https://jiyeon0523.github.io/skinfood/skinfood_ppt.pdf",
   },
   {
+    id: "dalba",
+    category: "UIUX",
+    image: `${ASSET_BASE}assets/dalba.png`,
+    title: "달바 웹사이트 리뉴얼",
+    type: "Web Design · UI/UX",
+    link: "https://jiyeon0523.github.io/d_Alba/",
+  },
+  {
     id: "havn",
     category: "BRANDING",
     image: `${ASSET_BASE}assets/6c722.png`,
