@@ -43,6 +43,7 @@ const works = [
     title: "달바 웹사이트 리뉴얼",
     type: "Web Design · UI/UX",
     link: "https://jiyeon0523.github.io/d_Alba/",
+    ppt: "https://jiyeon0523.github.io/d_Alba/d'Alba_ppt.pdf",
   },
   {
     id: "havn",
