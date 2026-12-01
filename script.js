@@ -51,7 +51,7 @@ const works = [
     image: `${ASSET_BASE}assets/6c722.png`,
     title: "HAVN",
     type: "Trans Branding · Team Project",
-    ppt: "#",
+    ppt: "https://jiyeon0523.github.io/HAVN/HAVN_ppt.pdf",
   },
   {
     id: "ifne",
