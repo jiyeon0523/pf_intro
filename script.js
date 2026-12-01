@@ -33,8 +33,8 @@ const works = [
     image: `${ASSET_BASE}assets/7dea1.png`,
     title: "스킨푸드 웹사이트 리뉴얼",
     type: "Web Design · UI/UX",
-    link: "https://jiyeon0523.github.io/skinfood/",
-    ppt: "https://jiyeon0523.github.io/skinfood/skinfood_ppt.pdf",
+    link: "https://jiyeon0523.github.io/skinfood/skinfood-ppt.pdf",
+    ppt: "https://jiyeon0523.github.io/skinfood/skinfood-ppt.pdf",
   },
   {
     id: "dalba",
