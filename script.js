@@ -60,7 +60,7 @@ const works = [
     title: "이프네 리브랜딩",
     type: "Rebranding · Team Project",
     video: "#",
-    ppt: "#",
+    ppt: "https://jiyeon0523.github.io/IF.LAB/IF.LAB_ppt.pdf",
   },
   {
     id: "environment",
