@@ -59,7 +59,7 @@ const works = [
     image: `${ASSET_BASE}assets/de313.png`,
     title: "이프네 리브랜딩",
     type: "Rebranding · Team Project",
-    video: "#",
+    video: `${ASSET_BASE}assets/${encodeURIComponent("이프랩 웹사이트_모나코.mp4")}`,
     ppt: "https://jiyeon0523.github.io/IF.LAB/IF.LAB_ppt.pdf",
   },
   {
@@ -68,8 +68,8 @@ const works = [
     image: `${ASSET_BASE}assets/5344c.png`,
     title: "비교과 환경 교육 프로그램",
     type: "Branding · Team Project",
-    video: "#",
-    ppt: "#",
+    video: `${ASSET_BASE}assets/${encodeURIComponent("그레두_모나코영상_웹용.mp4")}`,
+    ppt: `${ASSET_BASE}gredu_ppt.pdf`,
   },
 ];
 
@@ -179,7 +179,9 @@ function createWorkCards() {
       ? `<a href="${work.link}" target="_blank" rel="noopener" aria-label="${work.title} 웹사이트 열기"><img src="${ASSET_BASE}assets/5bdf6.svg" alt=""></a>`
       : "";
     const videoIcon = work.video
-      ? `<span role="img" aria-label="프로젝트 영상"><img src="${ASSET_BASE}assets/39b1e.svg" alt=""></span>`
+      ? work.video === "#"
+        ? `<span role="img" aria-label="프로젝트 영상"><img src="${ASSET_BASE}assets/39b1e.svg" alt=""></span>`
+        : `<button class="video-trigger" type="button" data-video-src="${work.video}" data-video-title="${work.title}" aria-label="${work.title} 영상 재생"><img src="${ASSET_BASE}assets/39b1e.svg" alt=""></button>`
       : "";
     const pptIcon = work.ppt
       ? work.ppt === "#"
@@ -193,6 +195,39 @@ function createWorkCards() {
         <div class="card-actions">${linkIcon}${videoIcon}${pptIcon}</div>
       </div>`;
     grid.append(article);
+  });
+
+  const videoDialog = document.createElement("dialog");
+  videoDialog.className = "video-dialog";
+  videoDialog.setAttribute("aria-label", "프로젝트 영상");
+  videoDialog.innerHTML = `
+    <div class="video-dialog-header">
+      <h2>프로젝트 영상</h2>
+      <button class="video-dialog-close" type="button" aria-label="영상 창 닫기">×</button>
+    </div>
+    <video controls autoplay playsinline preload="metadata"></video>`;
+  document.body.append(videoDialog);
+
+  const videoPlayer = videoDialog.querySelector("video");
+  grid.addEventListener("click", (event) => {
+    const trigger = event.target.closest(".video-trigger");
+    if (!trigger) return;
+    videoPlayer.src = trigger.dataset.videoSrc;
+    const title = trigger.dataset.videoTitle;
+    videoDialog.setAttribute("aria-label", `${title} 영상`);
+    videoDialog.querySelector("h2").textContent = title;
+    videoDialog.showModal();
+  });
+  videoDialog.querySelector(".video-dialog-close").addEventListener("click", () => {
+    videoDialog.close();
+  });
+  videoDialog.addEventListener("click", (event) => {
+    if (event.target === videoDialog) videoDialog.close();
+  });
+  videoDialog.addEventListener("close", () => {
+    videoPlayer.pause();
+    videoPlayer.removeAttribute("src");
+    videoPlayer.load();
   });
 
   filters.addEventListener("click", (event) => {
