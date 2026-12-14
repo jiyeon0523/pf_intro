@@ -68,8 +68,7 @@ const works = [
     image: `${ASSET_BASE}assets/5344c.png`,
     title: "비교과 환경 교육 프로그램",
     type: "Branding · Team Project",
-    video: `${ASSET_BASE}assets/${encodeURIComponent("그레두_모나코영상_웹용.mp4")}`,
-    ppt: `${ASSET_BASE}gredu_ppt.pdf`,
+    ppt: `${ASSET_BASE}gredu_ppt.pdf.pdf`,
   },
 ];
 
